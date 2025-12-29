@@ -19,8 +19,8 @@
     </div>
     
     <div class="button">
-        <button style="margin-left:60%;" class="primary-btn" onclick="generatehash()">Generate Hash</button>
-        <button " class="btn-clear" onclick="clearFields()">Clear</button>
+        <button id="prim1" class="primary-btn" onclick="generatehash()">Generate Hash</button>
+        <button class="btn-clear" onclick="clearFields()">Clear</button>
     </div>
    
     <div class="output">
@@ -34,34 +34,55 @@ One-way function - cannot be reversed back to original text. <br>
 Same input always generates the same hash output.</p>
 
     </div>
-     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/3.1.9-1/crypto-js.js"></script>
-    <script>
-        console.log("CryptoJS loaded?", typeof CryptoJS !== 'undefined');
-console.log("CryptoJS object:", CryptoJS);
-function generatehash() {
-    try{
-         console.log("Inside function - CryptoJS:", typeof CryptoJS);
-    const textInput = document.getElementById('text');
-    const text = textInput.value;
-    if (!text.trim()) {
-        alert("enter a text please!");
-        return;
+    <!-- Load CryptoJS library from CDN for hashing functions -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/3.1.9-1/crypto-js.js"></script>
+
+<script>
+    // Check if CryptoJS library loaded successfully
+    console.log("CryptoJS loaded?", typeof CryptoJS !== 'undefined');
+
+    // Print the CryptoJS object to see its structure
+    console.log("CryptoJS object:", CryptoJS);
+
+    // Function to generate MD5 hash from input text
+    function generatehash() {
+        try {
+            // Debugging: Check if CryptoJS is available inside function
+            console.log("Inside function - CryptoJS:", typeof CryptoJS);
+
+            // Get the input text element
+            const textInput = document.getElementById('text');
+
+            // Get the value typed by the user
+            const text = textInput.value;
+
+            // Check if user entered something, ignore empty input
+            if (!text.trim()) {
+                alert("Enter a text please!"); // Show alert if empty
+                return; // Exit function
+            }
+
+            // Generate MD5 hash of the input text
+            const hash = CryptoJS.MD5(text).toString();
+
+            // Get the output element where hash will be displayed
+            const output = document.getElementById('result');
+
+            // Display the generated hash in the output field
+            output.value = hash;
+        }
+        catch(error) { // Catch any errors during hash generation
+            alert("Error generating hash: " + error.message); // Show alert
+            console.error(error); // Log error in console for debugging
+        }
     }
 
-     const hash = CryptoJS.MD5(text).toString();
-    const output = document.getElementById('result');
- output.value = hash;
-}
-catch(error){
-    alert("error generating hash:" + error.message);
-    console.error(error);
-}
-}
-function clearFields() {
-    document.getElementById('text').value = '';
-    document.getElementById('result').value = '';
-}
-    </script>
+    // Function to clear input and output fields
+    function clearFields() {
+        document.getElementById('text').value = '';   // Clear input text
+        document.getElementById('result').value = ''; // Clear hash output
+    }
+</script>
 
 </body>
 </html>
